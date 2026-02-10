@@ -1,4 +1,4 @@
-﻿# For more info on HTTP files go to https://aka.ms/vs/httpfile
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
 @Web_HostAddress = https://localhost:5001
 
 @Email=administrator@localhost
@@ -35,12 +35,6 @@ Content-Type: application/json
 {
   "refreshToken": ""
 }
-
-###
-
-# GET WeatherForecast
-GET {{Web_HostAddress}}/api/WeatherForecasts
-Authorization: Bearer {{BearerToken}}
 
 ###
 

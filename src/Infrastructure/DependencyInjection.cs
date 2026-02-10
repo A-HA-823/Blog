@@ -1,5 +1,4 @@
 using Blog.Application.Common.Interfaces;
-using Blog.Domain.Constants;
 using Blog.Infrastructure.Data;
 using Blog.Infrastructure.Data.Interceptors;
 using Blog.Infrastructure.Identity;
@@ -47,8 +46,5 @@ public static class DependencyInjection
 
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddTransient<IIdentityService, IdentityService>();
-
-        builder.Services.AddAuthorization(options =>
-            options.AddPolicy(Policies.CanPurge, policy => policy.RequireRole(Roles.Administrator)));
     }
 }
