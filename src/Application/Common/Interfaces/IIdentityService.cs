@@ -1,4 +1,4 @@
-﻿using Blog.Application.Common.Models;
+using Blog.Application.Common.Models;
 
 namespace Blog.Application.Common.Interfaces;
 
@@ -13,4 +13,8 @@ public interface IIdentityService
     Task<(Result Result, string UserId)> CreateUserAsync(string userName, string password);
 
     Task<Result> DeleteUserAsync(string userId);
+
+    Task<Result> ForgotPasswordAsync(string email);
+
+    Task<Result> ResetPasswordAsync(string email, string token, string newPassword);
 }

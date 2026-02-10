@@ -38,6 +38,28 @@ Content-Type: application/json
 
 ###
 
+# POST Users Forgot Password
+POST {{Web_HostAddress}}/api/Users/forgot-password
+Content-Type: application/json
+
+{
+  "email": "{{Email}}"
+}
+
+###
+
+# POST Users Reset Password
+POST {{Web_HostAddress}}/api/Users/reset-password
+Content-Type: application/json
+
+{
+  "email": "{{Email}}",
+  "token": "<ResetTokenFromEmail>",
+  "newPassword": "NewPassword1!"
+}
+
+###
+
 # GET TodoLists
 GET {{Web_HostAddress}}/api/TodoLists
 Authorization: Bearer {{BearerToken}}
