@@ -1,8 +1,7 @@
 using Blog.Application.Common.Interfaces;
-using Blog.Domain.Constants;
 using Blog.Infrastructure.Data;
-using Blog.Infrastructure.Data.Interceptors;
 using Blog.Infrastructure.Identity;
+using Blog.Infrastructure.Data.Interceptors;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -45,10 +44,10 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddApiEndpoints();
 
+        builder.Services.Configure<PasswordResetOptions>(builder.Configuration.GetSection(PasswordResetOptions.SectionName));
+
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddTransient<IIdentityService, IdentityService>();
-
-        builder.Services.AddAuthorization(options =>
-            options.AddPolicy(Policies.CanPurge, policy => policy.RequireRole(Roles.Administrator)));
+        builder.Services.AddTransient<IEmailSender, EmailSender>();
     }
 }
